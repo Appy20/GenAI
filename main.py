@@ -1,10 +1,15 @@
 import glob
 import json
 import os
+import sys
 from typing import List
-from rag_pipeline import RAGPipeline
-from create_parser import create_parser
 
+# Ensure `src` is on sys.path so modules in `src/` can be imported when
+# running `python main.py` from the repository root.
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "src"))
+
+from create_parser import create_parser
+from rag_pipeline import RAGPipeline
 from impl import Datastore, Indexer, Retriever, ResponseGenerator, Evaluator
 
 
